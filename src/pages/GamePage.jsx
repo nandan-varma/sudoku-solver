@@ -1,7 +1,7 @@
-'use client'
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { useDocumentMeta } from '@/lib/use-document-meta';
 const PADDLE_WIDTH = 20;
 const PADDLE_HEIGHT = 2;
 const BALL_RADIUS = 2;
@@ -10,14 +10,16 @@ const BLOCK_HEIGHT = 4;
 const BLOCKS_PER_ROW = 10;
 const BLOCK_ROWS = 5;
 
-export default function Home() {
+export function GamePage() {
+  useDocumentMeta("Pong - Sudoku Solver");
+
   const [paddleX, setPaddleX] = useState(40);
   const [ballX, setBallX] = useState(50);
   const [ballY, setBallY] = useState(75);
   const [ballDX, setBallDX] = useState(0.2);
   const [ballDY, setBallDY] = useState(-0.2);
   const [blocks, setBlocks] = useState(
-    new Array(BLOCK_ROWS * BLOCKS_PER_ROW).fill(true)
+    Array.from({ length: BLOCK_ROWS * BLOCKS_PER_ROW }, () => true)
   );
   const [gameOver, setGameOver] = useState(false);
   const [leftInterval, setLeftInterval] = useState(null);

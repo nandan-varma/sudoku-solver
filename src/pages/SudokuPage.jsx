@@ -1,9 +1,11 @@
-'use client'
 import { useState } from 'react';
+import { useDocumentMeta } from '@/lib/use-document-meta';
 
-const SudokuPage = () => {
+export const SudokuPage = () => {
+  useDocumentMeta("Sudoku Solver");
+
   const [grid, setGrid] = useState(Array(9).fill(0).map(() => Array(9).fill('')));
-  const [solution, setSolution] = useState(Array(9).fill(Array(9).fill('')));
+  const [, setSolution] = useState(Array(9).fill(Array(9).fill('')));
 
   const handleInputChange = (e, row, col) => {
     const updatedGrid = [...grid];
@@ -112,4 +114,3 @@ const SudokuPage = () => {
   );
 };
 
-export default SudokuPage;
